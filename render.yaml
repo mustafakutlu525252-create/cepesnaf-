@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: cepesnaf-infinity
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: CEPESNAF_DATA_DIR
+        value: /var/data
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+    disk:
+      name: cepesnaf-data
+      mountPath: /var/data
+      sizeGB: 1
